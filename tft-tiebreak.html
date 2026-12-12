@@ -22,7 +22,7 @@ permalink: /tft/tiebreak
     thead th {position:sticky; top:0; z-index:2; background:#253b4b; color:white}
     tbody th,thead th:nth-child(2) {text-align:left}
     tbody tr:nth-child(even) {background:#edf2f7}
-    #ian {background:#fff0c1; font-weight:bold}
+    #ian, .ian-row {background:#fff0c1; font-weight:bold}
     details {margin:14px 0} summary {cursor:pointer; font-weight:600}
     .sources {margin-top:14px} [hidden] {display:none!important}
   </style>
@@ -31,6 +31,25 @@ permalink: /tft/tiebreak
 <main class="container">
   <nav aria-label="TFT navigation"><a href="/tft">TFT comps</a></nav>
   <h1>Vegas Open 2026 tiebreak rankings</h1>
+  <section id="station-13" aria-labelledby="station-title">
+    <h2 id="station-title">Round 2 · Station 13</h2>
+    <p><strong>Ian enters fourth of eight.</strong> If two players finish with equal Round 2 points, the higher Round 1 total breaks the tie. Ian and Muggy both start with 25, so their Round 2 finishes can decide it.</p>
+    <div class="scroll" role="region" aria-label="Station 13 entering order" tabindex="0">
+      <table aria-labelledby="station-title"><thead><tr><th scope="col">Lobby rank</th><th scope="col">Player</th><th scope="col">Overall rank</th><th scope="col">R1 points</th><th scope="col">Wins + top 4s</th><th scope="col">At equal R2 points</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><th scope="row">yoneki</th><td>13</td><td>29</td><td>7</td><td>yoneki leads Ian</td></tr>
+        <tr><td>2</td><th scope="row">Chu</th><td>52</td><td>28</td><td>4</td><td>Chu leads Ian</td></tr>
+        <tr><td>3</td><th scope="row">tintt</th><td>77</td><td>27</td><td>4</td><td>tintt leads Ian</td></tr>
+        <tr class="ian-row"><td>4</td><th scope="row">Ian</th><td>116</td><td>25</td><td>5</td><td>—</td></tr>
+        <tr><td>5</td><th scope="row">Muggy</th><td>141</td><td>25</td><td>4</td><td>Compare stage finishes</td></tr>
+        <tr><td>6</td><th scope="row">Un33d</th><td>180</td><td>24</td><td>4</td><td>Ian leads Un33d</td></tr>
+        <tr><td>7</td><th scope="row">jasonjava</th><td>205</td><td>24</td><td>3</td><td>Ian leads jasonjava</td></tr>
+        <tr><td>8</td><th scope="row">Javaday</th><td>244</td><td>22</td><td>3</td><td>Ian leads Javaday</td></tr>
+      </tbody></table>
+    </div>
+    <p class="sources">Against Muggy, Ian starts ahead 5–4 on wins plus top-fours. If Muggy gains one more on that tally than Ian during Round 2, compare placement counts across the stage, starting with wins. <a href="https://competetft.com/en-US/tournament/117726410886782770/stage/117726410889600820">Official Round 2 stations</a></p>
+  </section>
+  <h2>All 256 qualifiers</h2>
   <p>Round 1 results for all 256 players who advanced to Round 2, ordered across all three heats.</p>
   <details><summary>How the ranks are calculated</summary>
     <p>Players are ranked by total points, then by wins plus top-four finishes. Remaining ties go to the player with more firsts, then more seconds, and so on. If the placement counts match, game scores are compared from Game 4 back to Game 1. The lower initial seed breaks an exact tie.</p>
@@ -38,7 +57,7 @@ permalink: /tft/tiebreak
   </details>
   <div class="controls" id="controls" hidden><label for="player">Find a player</label><input id="player" type="search" autocomplete="off"><output id="count" for="player" aria-live="polite">256 players</output></div>
   <div class="scroll" role="region" aria-label="Qualifier rankings" tabindex="0">
-    <table aria-label="Round 1 tiebreak order"><thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Points</th><th scope="col">Wins + top 4s</th><th scope="col">Top 4s</th><th scope="col">Wins</th><th scope="col">G1</th><th scope="col">G2</th><th scope="col">G3</th><th scope="col">G4</th><th scope="col">Initial seed</th><th scope="col">Heat</th><th scope="col">Station</th></tr></thead>
+    <table id="qualifiers" aria-label="Round 1 tiebreak order"><thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">Points</th><th scope="col">Wins + top 4s</th><th scope="col">Top 4s</th><th scope="col">Wins</th><th scope="col">G1</th><th scope="col">G2</th><th scope="col">G3</th><th scope="col">G4</th><th scope="col">Initial seed</th><th scope="col">Heat</th><th scope="col">Station</th></tr></thead>
     <tbody>
       <tr><td>1</td><th scope="row">MIH Tarteman</th><td>32</td><td>8</td><td>4</td><td>4</td><td>8</td><td>8</td><td>8</td><td>8</td><td>21</td><td>1</td><td>21</td></tr>
       <tr><td>2</td><th scope="row">Panda</th><td>32</td><td>8</td><td>4</td><td>4</td><td>8</td><td>8</td><td>8</td><td>8</td><td>73</td><td>2</td><td>30</td></tr>
@@ -302,7 +321,7 @@ permalink: /tft/tiebreak
 </main>
 <script>
   const search = document.getElementById('player');
-  const rows = Array.from(document.querySelectorAll('tbody tr'));
+  const rows = Array.from(document.querySelectorAll('#qualifiers tbody tr'));
   document.getElementById('controls').hidden = false;
   search.addEventListener('input', () => {
     const query = search.value.trim().toLowerCase();
