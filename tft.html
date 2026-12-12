@@ -1,12 +1,66 @@
 ---
-layout: default
+layout: null
 title: Ian Hu | TFT Set 19 Comps
 permalink: /tft
 ---
 
+<!doctype html>
+<html lang="en">
+{% include head.html %}
+<body>
+<div class="center-block container" id="content">
 <style>
   #tft-copy-fallback[hidden] {
     display: none;
+  }
+
+  #tft-comps .tft-scroll {
+    overflow-x: auto;
+  }
+
+  #tft-comps .tft-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-bottom: 0;
+  }
+
+  #tft-comps .tft-table tr {
+    --tft-row: #fff;
+  }
+
+  #tft-comps .tft-table thead tr,
+  #tft-comps .tft-table tbody tr:nth-child(even) {
+    --tft-row: #edf2f7;
+  }
+
+  #tft-comps .tft-table th,
+  #tft-comps .tft-table td {
+    background: var(--tft-row);
+  }
+
+  #tft-comps .tft-table th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    min-width: 112px;
+    width: 145px;
+    box-shadow: 1px 0 #d4dce4;
+  }
+
+  #tft-comps .tft-champions {
+    min-width: 210px;
+    line-height: 1.55;
+  }
+
+  #tft-comps .tft-tier {
+    display: grid;
+    grid-template-columns: 2em 1fr;
+    gap: 0.35em;
+  }
+
+  #tft-comps .tft-cost {
+    color: #46556a;
+    font-weight: 700;
   }
 
   #tft-comps .tft-code {
@@ -18,384 +72,542 @@ permalink: /tft
     font-family: monospace;
   }
 
-  #tft-comps th[scope="row"],
-  #tft-comps td:last-child {
+  #tft-comps .tft-table td:nth-child(3) {
     white-space: nowrap;
   }
 </style>
 
 <main id="tft-comps" aria-labelledby="tft-title">
   <h1 id="tft-title">TFT Set 19 Comps</h1>
-  <p>Copy a team code into the TFT Team Planner, or copy the full table as tab-separated text.</p>
-  <button id="copy-tft-table" class="btn btn-default" type="button">Copy full table</button>
+  <p>Copy a team code into the TFT Team Planner, or copy both tables as tab-separated text.</p>
+  <button id="copy-tft-table" class="btn btn-default" type="button">Copy both tables</button>
   <p id="tft-copy-status" class="help-block" role="status"></p>
   <textarea id="tft-copy-fallback" class="form-control" aria-label="Full comp table as tab-separated text" rows="5" readonly hidden></textarea>
 
-  <div class="table-responsive" role="region" aria-label="Set 19 comp table" tabindex="0">
-    <table class="table table-striped">
-      <thead>
-        <tr>
-          <th scope="col">Comp</th>
-          <th scope="col">Team code</th>
-          <th scope="col">Champions</th>
-          <th scope="col">Tactics Tools</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <th scope="row">A</th>
-          <td>
-            <div class="input-group tft-code">
-              <input id="a-code" class="form-control" type="text" value="0242c000000000000000000000000000TFTSet19" aria-label="Team code for A" readonly spellcheck="false">
-              <span class="input-group-btn">
-                <button class="btn btn-default" type="button" data-copy-code="a-code" aria-label="Copy team code for A">Copy</button>
-              </span>
-            </div>
-          </td>
-          <td>Sona</td>
-          <td><a href="https://tactics.tools/team-builder/dC$fA" aria-label="Open A in Tactics Tools">Open board</a></td>
-        </tr>
-        <tr>
-          <th scope="row">Classical</th>
-          <td>
-            <div class="input-group tft-code">
-              <input id="classical-code" class="form-control" type="text" value="0240841543242a41140044a43a419000TFTSet19" aria-label="Team code for Classical" readonly spellcheck="false">
-              <span class="input-group-btn">
-                <button class="btn btn-default" type="button" data-copy-code="classical-code" aria-label="Copy team code for Classical">Copy</button>
-              </span>
-            </div>
-          </td>
-          <td>Jhin, Lucian, Mel, Vladimir, Thresh, Smeech, K'Sante, Galio, Nasus</td>
-          <td><a href="https://tactics.tools/team-builder/dC3A$kO$GVXB$eW$ECpXoYaZ" aria-label="Open Classical in Tactics Tools">Open board</a></td>
-        </tr>
-        <tr>
-          <th scope="row">Fast 9</th>
-          <td>
-            <div class="input-group tft-code">
-              <input id="fast-9-code" class="form-control" type="text" value="024073f44004124193fb41e438443403TFTSet19" aria-label="Team code for Fast 9" readonly spellcheck="false">
-              <span class="input-group-btn">
-                <button class="btn btn-default" type="button" data-copy-code="fast-9-code" aria-label="Copy team code for Fast 9">Copy</button>
-              </span>
-            </div>
-          </td>
-          <td>Bard, Mel, Zeri, Jax, Galio, Leona, Dr. Mundo, Nunu &amp; Willump, Vi, Gragas</td>
-          <td><a href="https://tactics.tools/team-builder/dCiAVV$EBoW$lC6X$TY$aZ$jaTb" aria-label="Open Fast 9 in Tactics Tools">Open board</a></td>
-        </tr>
-        <tr>
-          <th scope="row">Gufeng</th>
-          <td>
-            <div class="input-group tft-code">
-              <input id="gufeng-code" class="form-control" type="text" value="024113ee41243b43c3fb40644f41a422TFTSet19" aria-label="Team code for Gufeng" readonly spellcheck="false">
-              <span class="input-group-btn">
-                <button class="btn btn-default" type="button" data-copy-code="gufeng-code" aria-label="Copy team code for Gufeng">Copy</button>
-              </span>
-            </div>
-          </td>
-          <td>Alune, Xayah, Janna, Miss Fortune, K'Sante, Leona, Wukong, Dr. Mundo, Lee Sin, Rell</td>
-          <td><a href="https://tactics.tools/team-builder/dCzApV$JB6W$VC$IX$XD$TY$WZ$da" aria-label="Open Gufeng in Tactics Tools">Open board</a></td>
-        </tr>
-        <tr>
-          <th scope="row">Gufeng Jinx</th>
-          <td>
-            <div class="input-group tft-code">
-              <input id="gufeng-jinx-code" class="form-control" type="text" value="023fd43b43c40942941241140644f3eeTFTSet19" aria-label="Team code for Gufeng Jinx" readonly spellcheck="false">
-              <span class="input-group-btn">
-                <button class="btn btn-default" type="button" data-copy-code="gufeng-jinx-code" aria-label="Copy team code for Gufeng Jinx">Copy</button>
-              </span>
-            </div>
-          </td>
-          <td>Xayah, Jinx, Janna, Alune, Elise, Wukong, Shyvana, Leona, K'Sante, Lee Sin</td>
-          <td><a href="https://tactics.tools/team-builder/dC$JAAV4B$IW$VC$FXzD6YpZ$Wa" aria-label="Open Gufeng Jinx in Tactics Tools">Open board</a></td>
-        </tr>
-        <tr>
-          <th scope="row">Hyperpop</th>
-          <td>
-            <div class="input-group tft-code">
-              <input id="hyperpop-code" class="form-control" type="text" value="0241044441642743442d401431443000TFTSet19" aria-label="Team code for Hyperpop" readonly spellcheck="false">
-              <span class="input-group-btn">
-                <button class="btn btn-default" type="button" data-copy-code="hyperpop-code" aria-label="Copy team code for Hyperpop">Copy</button>
-              </span>
-            </div>
-          </td>
-          <td>Ziggs, Lulu, Seraphine, Tristana, Teemo, Zeri, Kobuko, Swain, Garen</td>
-          <td><a href="https://tactics.tools/team-builder/dCNAFVYBtWfC1XgD$hE$lF" aria-label="Open Hyperpop in Tactics Tools">Open board</a></td>
-        </tr>
-        <tr>
-          <th scope="row">Jazz Kayle</th>
-          <td>
-            <div class="input-group tft-code">
-              <input id="jazz-kayle-code" class="form-control" type="text" value="024473f440042d40d41441943f43940bTFTSet19" aria-label="Team code for Jazz Kayle" readonly spellcheck="false">
-              <span class="input-group-btn">
-                <button class="btn btn-default" type="button" data-copy-code="jazz-kayle-code" aria-label="Copy team code for Jazz Kayle">Copy</button>
-              </span>
-            </div>
-          </td>
-          <td>Bard, Kayle, Mel, Karthus, Olaf, Galio, Swain, Locke, Yorick, Viego</td>
-          <td><a href="https://tactics.tools/team-builder/dCiAIV5BoW$ECtXWD7Y$MZwa" aria-label="Open Jazz Kayle in Tactics Tools">Open board</a></td>
-        </tr>
-        <tr>
-          <th scope="row">Jazz Spark</th>
-          <td>
-            <div class="input-group tft-code">
-              <input id="jazz-spark-code" class="form-control" type="text" value="023f04153f640040941942944142a3f3TFTSet19" aria-label="Team code for Jazz Spark" readonly spellcheck="false">
-              <span class="input-group-btn">
-                <button class="btn btn-default" type="button" data-copy-code="jazz-spark-code" aria-label="Copy team code for Jazz Spark">Copy</button>
-              </span>
-            </div>
-          </td>
-          <td>Lucian, Jinx, Mel, Yuumi, Aurora, Annie, Braum, Galio, Shyvana, Smeech</td>
-          <td><a href="https://tactics.tools/team-builder/dCXAPV4BjW$ECoX$ND$FY0E$eZ" aria-label="Open Jazz Spark in Tactics Tools">Open board</a></td>
-        </tr>
-        <tr>
-          <th scope="row">Jugg Vayne</th>
-          <td>
-            <div class="input-group tft-code">
-              <input id="jugg-vayne-code" class="form-control" type="text" value="024024473f63fa43743f442420435425TFTSet19" aria-label="Team code for Jugg Vayne" readonly spellcheck="false">
-              <span class="input-group-btn">
-                <button class="btn btn-default" type="button" data-copy-code="jugg-vayne-code" aria-label="Copy team code for Jugg Vayne">Copy</button>
-              </span>
-            </div>
-          </td>
-          <td>Gnar, Draven, Vayne, Twisted Fate, Samira, Olaf, Braum, Yorick, Zac, Pyke</td>
-          <td><a href="https://tactics.tools/team-builder/dCBAIVlBjW$HC$MX$iD$OYeE$bZ" aria-label="Open Jugg Vayne in Tactics Tools">Open board</a></td>
-        </tr>
-        <tr>
-          <th scope="row">KDA</th>
-          <td>
-            <div class="input-group tft-code">
-              <input id="kda-code" class="form-control" type="text" value="0241341c4033fe40a3e93fb4124273fcTFTSet19" aria-label="Team code for KDA" readonly spellcheck="false">
-              <span class="input-group-btn">
-                <button class="btn btn-default" type="button" data-copy-code="kda-code" aria-label="Copy team code for KDA">Copy</button>
-              </span>
-            </div>
-          </td>
-          <td>Neeko, Kai'Sa, Ahri, Seraphine, Lillia, Gragas, Evelynn, Dr. Mundo, Leona, Ekko</td>
-          <td><a href="https://tactics.tools/team-builder/dCHAGVqBTWxCnXfD$TY6Zma" aria-label="Open KDA in Tactics Tools">Open board</a></td>
-        </tr>
-        <tr>
-          <th scope="row">Lifeguard RR</th>
-          <td>
-            <div class="input-group tft-code">
-              <input id="lifeguard-rr-code" class="form-control" type="text" value="024304453f242440540042d44944242eTFTSet19" aria-label="Team code for Lifeguard RR" readonly spellcheck="false">
-              <span class="input-group-btn">
-                <button class="btn btn-default" type="button" data-copy-code="lifeguard-rr-code" aria-label="Copy team code for Lifeguard RR">Copy</button>
-              </span>
-            </div>
-          </td>
-          <td>Zoe, Ashe, Syndra, Graves, Taric, Renekton, Illaoi, Galio, Swain, Zac</td>
-          <td><a href="https://tactics.tools/team-builder/dCOA2OKVQBdWuCUXoYtZ$Oa" aria-label="Open Lifeguard RR in Tactics Tools">Open board</a></td>
-        </tr>
-        <tr>
-          <th scope="row">Locke Aurora</th>
-          <td>
-            <div class="input-group tft-code">
-              <input id="locke-aurora-code" class="form-control" type="text" value="023f440042d4193ed3f3414420000000TFTSet19" aria-label="Team code for Locke Aurora" readonly spellcheck="false">
-              <span class="input-group-btn">
-                <button class="btn btn-default" type="button" data-copy-code="locke-aurora-code" aria-label="Copy team code for Locke Aurora">Copy</button>
-              </span>
-            </div>
-          </td>
-          <td>Bard, Mel, Aurora, Galio, Swain, Alistar, Locke, Pyke</td>
-          <td><a href="https://tactics.tools/team-builder/dCiAoV$EBtW0CyX7Y$bZ" aria-label="Open Locke Aurora in Tactics Tools">Open board</a></td>
-        </tr>
-        <tr>
-          <th scope="row">Qiyana RR</th>
-          <td>
-            <div class="input-group tft-code">
-              <input id="qiyana-rr-code" class="form-control" type="text" value="0240f4034213fc3fe4113f3449420412TFTSet19" aria-label="Team code for Qiyana RR" readonly spellcheck="false">
-              <span class="input-group-btn">
-                <button class="btn btn-default" type="button" data-copy-code="qiyana-rr-code" aria-label="Copy team code for Qiyana RR">Copy</button>
-              </span>
-            </div>
-          </td>
-          <td>Aurora, Leona, Kennen, Gragas, Qiyana, Ekko, Evelynn, K'Sante, Pyke, Graves</td>
-          <td><a href="https://tactics.tools/team-builder/dC0A6OEVTWbXmYnZpa$bb" aria-label="Open Qiyana RR in Tactics Tools">Open board</a></td>
-        </tr>
-        <tr>
-          <th scope="row">Senna RR</th>
-          <td>
-            <div class="input-group tft-code">
-              <input id="senna-rr-code" class="form-control" type="text" value="0240f3fc3ef42643e43c43d3ea421000TFTSet19" aria-label="Team code for Senna RR" readonly spellcheck="false">
-              <span class="input-group-btn">
-                <button class="btn btn-default" type="button" data-copy-code="senna-rr-code" aria-label="Copy team code for Senna RR">Copy</button>
-              </span>
-            </div>
-          </td>
-          <td>Senna, Xayah, Kennen, Ekko, Amumu, Yone, Yasuo, Akali, Qiyana</td>
-          <td><a href="https://tactics.tools/team-builder/dCsAEV$JBmWhX$LY$KZ$Qabb" aria-label="Open Senna RR in Tactics Tools">Open board</a></td>
-        </tr>
-        <tr>
-          <th scope="row">Spark</th>
-          <td>
-            <div class="input-group tft-code">
-              <input id="spark-code" class="form-control" type="text" value="023fd3f04333f340941242940441a438TFTSet19" aria-label="Team code for Spark" readonly spellcheck="false">
-              <span class="input-group-btn">
-                <button class="btn btn-default" type="button" data-copy-code="spark-code" aria-label="Copy team code for Spark">Copy</button>
-              </span>
-            </div>
-          </td>
-          <td>Aurora, Jinx, Miss Fortune, Gwen, Elise, Annie, Tibbers, Leona, Shyvana, Vi</td>
-          <td><a href="https://tactics.tools/team-builder/dC0A$UOAV4BPW$XCvX6Y$FZ$ja" aria-label="Open Spark in Tactics Tools">Open board</a></td>
-        </tr>
-        <tr>
-          <th scope="row">Vayne Graves</th>
-          <td>
-            <div class="input-group tft-code">
-              <input id="vayne-graves-code" class="form-control" type="text" value="0240244743044943743f442420435000TFTSet19" aria-label="Team code for Vayne Graves" readonly spellcheck="false">
-              <span class="input-group-btn">
-                <button class="btn btn-default" type="button" data-copy-code="vayne-graves-code" aria-label="Copy team code for Vayne Graves">Copy</button>
-              </span>
-            </div>
-          </td>
-          <td>Gnar, Vayne, Twisted Fate, Graves, Olaf, Taric, Yorick, Zac, Pyke</td>
-          <td><a href="https://tactics.tools/team-builder/dCBA2OIV$HBKW$iC$MX$OY$bZ" aria-label="Open Vayne Graves in Tactics Tools">Open board</a></td>
-        </tr>
-        <tr>
-          <th scope="row">Zeri Vlad</th>
-          <td>
-            <div class="input-group tft-code">
-              <input id="zeri-vlad-code" class="form-control" type="text" value="0243a4433f440041144a42d4123fb422TFTSet19" aria-label="Team code for Zeri Vlad" readonly spellcheck="false">
-              <span class="input-group-btn">
-                <button class="btn btn-default" type="button" data-copy-code="zeri-vlad-code" aria-label="Copy team code for Zeri Vlad">Copy</button>
-              </span>
-            </div>
-          </td>
-          <td>Zeri, Bard, Vladimir, Galio, K'Sante, Nasus, Swain, Leona, Dr. Mundo, Rell</td>
-          <td><a href="https://tactics.tools/team-builder/dC$lA$kOoViBpWaXtY6Z$Ta$db" aria-label="Open Zeri Vlad in Tactics Tools">Open board</a></td>
-        </tr>
-        <tr>
-          <th scope="row">ZZZ Ahri Chreo</th>
-          <td>
-            <div class="input-group tft-code">
-              <input id="zzz-ahri-chreo-code" class="form-control" type="text" value="024114184393e93ee40141243e3fb41dTFTSet19" aria-label="Team code for ZZZ Ahri Chreo" readonly spellcheck="false">
-              <span class="input-group-btn">
-                <button class="btn btn-default" type="button" data-copy-code="zzz-ahri-chreo-code" aria-label="Copy team code for ZZZ Ahri Chreo">Copy</button>
-              </span>
-            </div>
-          </td>
-          <td>Malzahar, Ahri, Alune, Nidalee, K'Sante, Viego, Garen, Leona, Yone, Dr. Mundo</td>
-          <td><a href="https://tactics.tools/team-builder/dCrApVxBwWzC1X$ZD6Y$LZ$Ta" aria-label="Open ZZZ Ahri Chreo in Tactics Tools">Open board</a></td>
-        </tr>
-        <tr>
-          <th scope="row">ZZZ Ahri Mel</th>
-          <td>
-            <div class="input-group tft-code">
-              <input id="zzz-ahri-mel-code" class="form-control" type="text" value="023e941941240142d4394004113f4415TFTSet19" aria-label="Team code for ZZZ Ahri Mel" readonly spellcheck="false">
-              <span class="input-group-btn">
-                <button class="btn btn-default" type="button" data-copy-code="zzz-ahri-mel-code" aria-label="Copy team code for ZZZ Ahri Mel">Copy</button>
-              </span>
-            </div>
-          </td>
-          <td>Ahri, Mel, Bard, Lucian, Leona, Garen, Swain, Viego, Galio, K'Sante</td>
-          <td><a href="https://tactics.tools/team-builder/dCxA6V$EB1WiCtXXDwYoZpa" aria-label="Open ZZZ Ahri Mel in Tactics Tools">Open board</a></td>
-        </tr>
-        <tr>
-          <th scope="row">ZZZ Bard RR</th>
-          <td>
-            <div class="input-group tft-code">
-              <input id="zzz-bard-rr-code" class="form-control" type="text" value="024073ef3f440041142d419415000000TFTSet19" aria-label="Team code for ZZZ Bard RR" readonly spellcheck="false">
-              <span class="input-group-btn">
-                <button class="btn btn-default" type="button" data-copy-code="zzz-bard-rr-code" aria-label="Copy team code for ZZZ Bard RR">Copy</button>
-              </span>
-            </div>
-          </td>
-          <td>Bard, Mel, Lucian, Jax, Amumu, Galio, K'Sante, Swain</td>
-          <td><a href="https://tactics.tools/team-builder/dCiAVV$EBhWXCoXpYtZ" aria-label="Open ZZZ Bard RR in Tactics Tools">Open board</a></td>
-        </tr>
-        <tr>
-          <th scope="row">ZZZ Beachpop</th>
-          <td>
-            <div class="input-group tft-code">
-              <input id="zzz-beachpop-code" class="form-control" type="text" value="0244540542442e4494204414423f3430TFTSet19" aria-label="Team code for ZZZ Beachpop" readonly spellcheck="false">
-              <span class="input-group-btn">
-                <button class="btn btn-default" type="button" data-copy-code="zzz-beachpop-code" aria-label="Copy team code for ZZZ Beachpop">Copy</button>
-              </span>
-            </div>
-          </td>
-          <td>Zoe, Syndra, Yuumi, Aurora, Graves, Illaoi, Renekton, Pyke, Zac, Taric</td>
-          <td><a href="https://tactics.tools/team-builder/dCOA2OUVuBdW$NC$bX0D$OYKZ" aria-label="Open ZZZ Beachpop in Tactics Tools">Open board</a></td>
-        </tr>
-        <tr>
-          <th scope="row">ZZZ Draven RR</th>
-          <td>
-            <div class="input-group tft-code">
-              <input id="zzz-draven-rr-code" class="form-control" type="text" value="024024474033f63fa40a43f000000000TFTSet19" aria-label="Team code for ZZZ Draven RR" readonly spellcheck="false">
-              <span class="input-group-btn">
-                <button class="btn btn-default" type="button" data-copy-code="zzz-draven-rr-code" aria-label="Copy team code for ZZZ Draven RR">Copy</button>
-              </span>
-            </div>
-          </td>
-          <td>Gnar, Draven, Kai'Sa, Olaf, Gragas, Braum, Yorick</td>
-          <td><a href="https://tactics.tools/team-builder/dCBAIVlBTWqCjX$MY" aria-label="Open ZZZ Draven RR in Tactics Tools">Open board</a></td>
-        </tr>
-        <tr>
-          <th scope="row">ZZZ Jax RR</th>
-          <td>
-            <div class="input-group tft-code">
-              <input id="zzz-jax-rr-code" class="form-control" type="text" value="0241340744a42741141243840f443000TFTSet19" aria-label="Team code for ZZZ Jax RR" readonly spellcheck="false">
-              <span class="input-group-btn">
-                <button class="btn btn-default" type="button" data-copy-code="zzz-jax-rr-code" aria-label="Copy team code for ZZZ Jax RR">Copy</button>
-              </span>
-            </div>
-          </td>
-          <td>Seraphine, Zeri, Lillia, Jax, Nasus, K'Sante, Leona, Vi, Kennen</td>
-          <td><a href="https://tactics.tools/team-builder/dCfAGV$lBVWaXpY6Z$jaEb" aria-label="Open ZZZ Jax RR in Tactics Tools">Open board</a></td>
-        </tr>
-        <tr>
-          <th scope="row">ZZZ Lulu Ashe RR</th>
-          <td>
-            <div class="input-group tft-code">
-              <input id="zzz-lulu-ashe-rr-code" class="form-control" type="text" value="024304443f03f241642e44242f43f401TFTSet19" aria-label="Team code for ZZZ Lulu Ashe RR" readonly spellcheck="false">
-              <span class="input-group-btn">
-                <button class="btn btn-default" type="button" data-copy-code="zzz-lulu-ashe-rr-code" aria-label="Copy team code for ZZZ Lulu Ashe RR">Copy</button>
-              </span>
-            </div>
-          </td>
-          <td>Ziggs, Ashe, Lulu, Syndra, Taliyah, Taric, Annie, Zac, Yorick, Garen</td>
-          <td><a href="https://tactics.tools/team-builder/dCNAKVQBPWYC$OXuD$MY$gE1Z" aria-label="Open ZZZ Lulu Ashe RR in Tactics Tools">Open board</a></td>
-        </tr>
-        <tr>
-          <th scope="row">ZZZ Malz RR</th>
-          <td>
-            <div class="input-group tft-code">
-              <input id="zzz-malz-rr-code" class="form-control" type="text" value="0241c4054173f63fc4183ee4413fb3efTFTSet19" aria-label="Team code for ZZZ Malz RR" readonly spellcheck="false">
-              <span class="input-group-btn">
-                <button class="btn btn-default" type="button" data-copy-code="zzz-malz-rr-code" aria-label="Copy team code for ZZZ Malz RR">Copy</button>
-              </span>
-            </div>
-          </td>
-          <td>Neeko, Lux, Malzahar, Alune, Yuumi, Illaoi, Braum, Ekko, Dr. Mundo, Amumu</td>
-          <td><a href="https://tactics.tools/team-builder/dCHAUVZBjWrCmXzD$TY$NEhZ" aria-label="Open ZZZ Malz RR in Tactics Tools">Open board</a></td>
-        </tr>
-        <tr>
-          <th scope="row">ZZZ Reneg Jugg</th>
-          <td>
-            <div class="input-group tft-code">
-              <input id="zzz-reneg-jugg-code" class="form-control" type="text" value="024304493f343f4424204383fe403000TFTSet19" aria-label="Team code for ZZZ Reneg Jugg" readonly spellcheck="false">
-              <span class="input-group-btn">
-                <button class="btn btn-default" type="button" data-copy-code="zzz-reneg-jugg-code" aria-label="Copy team code for ZZZ Reneg Jugg">Copy</button>
-              </span>
-            </div>
-          </td>
-          <td>Aurora, Graves, Taric, Yorick, Zac, Pyke, Vi, Evelynn, Gragas</td>
-          <td><a href="https://tactics.tools/team-builder/dC0A2OKV$MW$OX$bY$jZnaTb" aria-label="Open ZZZ Reneg Jugg in Tactics Tools">Open board</a></td>
-        </tr>
-        <tr>
-          <th scope="row">ZZZ Slayer RR</th>
-          <td>
-            <div class="input-group tft-code">
-              <input id="zzz-slayer-rr-code" class="form-control" type="text" value="0240c40e3f83ef3f743943d43e40141dTFTSet19" aria-label="Team code for ZZZ Slayer RR" readonly spellcheck="false">
-              <span class="input-group-btn">
-                <button class="btn btn-default" type="button" data-copy-code="zzz-slayer-rr-code" aria-label="Copy team code for ZZZ Slayer RR">Copy</button>
-              </span>
-            </div>
-          </td>
-          <td>Nidalee, Yone, Garen, Katarina, Kayn, Camille, Amumu, Briar, Viego, Yasuo</td>
-          <td><a href="https://tactics.tools/team-builder/dC$ZA$LOCV1PDWRXhYkZwa$Kb" aria-label="Open ZZZ Slayer RR in Tactics Tools">Open board</a></td>
-        </tr>
-      </tbody>
-    </table>
-  </div>
+  <section aria-labelledby="tft-priorities">
+    <h2 id="tft-priorities">Priority comps</h2>
+    <div class="tft-scroll" role="region" aria-labelledby="tft-priorities" tabindex="0">
+      <table class="table tft-table">
+        <thead>
+          <tr>
+            <th scope="col">Comp</th>
+            <th scope="col">Champions</th>
+            <th scope="col">Tactics Tools</th>
+            <th scope="col">Team code</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Jugg Vayne</th>
+            <td class="tft-champions">
+              <div class="tft-tier"><span class="tft-cost">1g</span> <span class="tft-units">Gnar, Olaf</span></div>
+              <div class="tft-tier"><span class="tft-cost">2g</span> <span class="tft-units">Samira</span></div>
+              <div class="tft-tier"><span class="tft-cost">3g</span> <span class="tft-units">Braum, Draven</span></div>
+              <div class="tft-tier"><span class="tft-cost">4g</span> <span class="tft-units">Vayne, Yorick, Zac</span></div>
+              <div class="tft-tier"><span class="tft-cost">5g</span> <span class="tft-units">Pyke, Twisted Fate</span></div>
+            </td>
+            <td><a href="https://tactics.tools/team-builder/dCBAIVlBjW$HC$MX$iD$OYeE$bZ" aria-label="Open Jugg Vayne in Tactics Tools">Open board</a></td>
+            <td>
+              <div class="input-group tft-code">
+                <input id="jugg-vayne-code" class="form-control" type="text" value="024024473f63fa43743f442420435425TFTSet19" aria-label="Team code for Jugg Vayne" readonly spellcheck="false">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-copy-code="jugg-vayne-code" aria-label="Copy team code for Jugg Vayne">Copy</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Jazz Kayle</th>
+            <td class="tft-champions">
+              <div class="tft-tier"><span class="tft-cost">1g</span> <span class="tft-units">Olaf</span></div>
+              <div class="tft-tier"><span class="tft-cost">2g</span> <span class="tft-units">Karthus</span></div>
+              <div class="tft-tier"><span class="tft-cost">3g</span> <span class="tft-units">Bard, Galio, Swain, Viego</span></div>
+              <div class="tft-tier"><span class="tft-cost">4g</span> <span class="tft-units">Kayle, Locke, Mel, Yorick</span></div>
+            </td>
+            <td><a href="https://tactics.tools/team-builder/dCiAIV5BoW$ECtXWD7Y$MZwa" aria-label="Open Jazz Kayle in Tactics Tools">Open board</a></td>
+            <td>
+              <div class="input-group tft-code">
+                <input id="jazz-kayle-code" class="form-control" type="text" value="024473f440042d40d41441943f43940bTFTSet19" aria-label="Team code for Jazz Kayle" readonly spellcheck="false">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-copy-code="jazz-kayle-code" aria-label="Copy team code for Jazz Kayle">Copy</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Classical</th>
+            <td class="tft-champions">
+              <div class="tft-tier"><span class="tft-cost">2g</span> <span class="tft-units">Lucian, Nasus</span></div>
+              <div class="tft-tier"><span class="tft-cost">3g</span> <span class="tft-units">Galio, K'Sante</span></div>
+              <div class="tft-tier"><span class="tft-cost">4g</span> <span class="tft-units">Jhin, Mel, Thresh</span></div>
+              <div class="tft-tier"><span class="tft-cost">5g</span> <span class="tft-units">Vladimir</span></div>
+              <div class="tft-tier"><span class="tft-cost">7g</span> <span class="tft-units">Smeech</span></div>
+            </td>
+            <td><a href="https://tactics.tools/team-builder/dC3A$kO$GVXB$eW$ECpXoYaZ" aria-label="Open Classical in Tactics Tools">Open board</a></td>
+            <td>
+              <div class="input-group tft-code">
+                <input id="classical-code" class="form-control" type="text" value="0240841543242a41140044a43a419000TFTSet19" aria-label="Team code for Classical" readonly spellcheck="false">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-copy-code="classical-code" aria-label="Copy team code for Classical">Copy</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Locke Aurora</th>
+            <td class="tft-champions">
+              <div class="tft-tier"><span class="tft-cost">3g</span> <span class="tft-units">Bard, Galio, Swain</span></div>
+              <div class="tft-tier"><span class="tft-cost">4g</span> <span class="tft-units">Alistar, Aurora, Locke, Mel</span></div>
+              <div class="tft-tier"><span class="tft-cost">5g</span> <span class="tft-units">Pyke</span></div>
+            </td>
+            <td><a href="https://tactics.tools/team-builder/dCiAoV$EBtW0CyX7Y$bZ" aria-label="Open Locke Aurora in Tactics Tools">Open board</a></td>
+            <td>
+              <div class="input-group tft-code">
+                <input id="locke-aurora-code" class="form-control" type="text" value="023f440042d4193ed3f3414420000000TFTSet19" aria-label="Team code for Locke Aurora" readonly spellcheck="false">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-copy-code="locke-aurora-code" aria-label="Copy team code for Locke Aurora">Copy</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Qiyana RR</th>
+            <td class="tft-champions">
+              <div class="tft-tier"><span class="tft-cost">1g</span> <span class="tft-units">Kennen</span></div>
+              <div class="tft-tier"><span class="tft-cost">2g</span> <span class="tft-units">Gragas, Qiyana</span></div>
+              <div class="tft-tier"><span class="tft-cost">3g</span> <span class="tft-units">Ekko, Evelynn, K'Sante</span></div>
+              <div class="tft-tier"><span class="tft-cost">4g</span> <span class="tft-units">Aurora, Graves, Leona</span></div>
+              <div class="tft-tier"><span class="tft-cost">5g</span> <span class="tft-units">Pyke</span></div>
+            </td>
+            <td><a href="https://tactics.tools/team-builder/dC0A6OEVTWbXmYnZpa$bb" aria-label="Open Qiyana RR in Tactics Tools">Open board</a></td>
+            <td>
+              <div class="input-group tft-code">
+                <input id="qiyana-rr-code" class="form-control" type="text" value="0240f4034213fc3fe4113f3449420412TFTSet19" aria-label="Team code for Qiyana RR" readonly spellcheck="false">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-copy-code="qiyana-rr-code" aria-label="Copy team code for Qiyana RR">Copy</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Jazz Jinx</th>
+            <td class="tft-champions">
+              <div class="tft-tier"><span class="tft-cost">2g</span> <span class="tft-units">Annie, Lucian</span></div>
+              <div class="tft-tier"><span class="tft-cost">3g</span> <span class="tft-units">Braum, Galio</span></div>
+              <div class="tft-tier"><span class="tft-cost">4g</span> <span class="tft-units">Aurora, Jinx, Mel, Shyvana, Yuumi</span></div>
+              <div class="tft-tier"><span class="tft-cost">7g</span> <span class="tft-units">Smeech</span></div>
+            </td>
+            <td><a href="https://tactics.tools/team-builder/dCXAPV4BjW$ECoX$ND$FY0E$eZ" aria-label="Open Jazz Jinx in Tactics Tools">Open board</a></td>
+            <td>
+              <div class="input-group tft-code">
+                <input id="jazz-spark-code" class="form-control" type="text" value="023f04153f640040941942944142a3f3TFTSet19" aria-label="Team code for Jazz Jinx" readonly spellcheck="false">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-copy-code="jazz-spark-code" aria-label="Copy team code for Jazz Jinx">Copy</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section aria-labelledby="tft-zzz">
+    <h2 id="tft-zzz">ZZZ comps</h2>
+    <div class="tft-scroll" role="region" aria-labelledby="tft-zzz" tabindex="0">
+      <table class="table tft-table">
+        <thead>
+          <tr>
+            <th scope="col">Comp</th>
+            <th scope="col">Champions</th>
+            <th scope="col">Tactics Tools</th>
+            <th scope="col">Team code</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">A</th>
+            <td class="tft-champions">
+              <div class="tft-tier"><span class="tft-cost">7g</span> <span class="tft-units">Sona</span></div>
+            </td>
+            <td><a href="https://tactics.tools/team-builder/dC$fA" aria-label="Open A in Tactics Tools">Open board</a></td>
+            <td>
+              <div class="input-group tft-code">
+                <input id="a-code" class="form-control" type="text" value="0242c000000000000000000000000000TFTSet19" aria-label="Team code for A" readonly spellcheck="false">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-copy-code="a-code" aria-label="Copy team code for A">Copy</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Fast 9</th>
+            <td class="tft-champions">
+              <div class="tft-tier"><span class="tft-cost">2g</span> <span class="tft-units">Gragas, Jax</span></div>
+              <div class="tft-tier"><span class="tft-cost">3g</span> <span class="tft-units">Bard, Galio</span></div>
+              <div class="tft-tier"><span class="tft-cost">4g</span> <span class="tft-units">Leona, Mel</span></div>
+              <div class="tft-tier"><span class="tft-cost">5g</span> <span class="tft-units">Dr. Mundo, Nunu &amp; Willump, Vi, Zeri</span></div>
+            </td>
+            <td><a href="https://tactics.tools/team-builder/dCiAVV$EBoW$lC6X$TY$aZ$jaTb" aria-label="Open Fast 9 in Tactics Tools">Open board</a></td>
+            <td>
+              <div class="input-group tft-code">
+                <input id="fast-9-code" class="form-control" type="text" value="024073f44004124193fb41e438443403TFTSet19" aria-label="Team code for Fast 9" readonly spellcheck="false">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-copy-code="fast-9-code" aria-label="Copy team code for Fast 9">Copy</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Gufeng</th>
+            <td class="tft-champions">
+              <div class="tft-tier"><span class="tft-cost">3g</span> <span class="tft-units">K'Sante</span></div>
+              <div class="tft-tier"><span class="tft-cost">4g</span> <span class="tft-units">Alune, Leona, Wukong, Xayah</span></div>
+              <div class="tft-tier"><span class="tft-cost">5g</span> <span class="tft-units">Dr. Mundo, Janna, Lee Sin, Miss Fortune, Rell</span></div>
+            </td>
+            <td><a href="https://tactics.tools/team-builder/dCzApV$JB6W$VC$IX$XD$TY$WZ$da" aria-label="Open Gufeng in Tactics Tools">Open board</a></td>
+            <td>
+              <div class="input-group tft-code">
+                <input id="gufeng-code" class="form-control" type="text" value="024113ee41243b43c3fb40644f41a422TFTSet19" aria-label="Team code for Gufeng" readonly spellcheck="false">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-copy-code="gufeng-code" aria-label="Copy team code for Gufeng">Copy</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Gufeng Jinx</th>
+            <td class="tft-champions">
+              <div class="tft-tier"><span class="tft-cost">1g</span> <span class="tft-units">Elise</span></div>
+              <div class="tft-tier"><span class="tft-cost">3g</span> <span class="tft-units">K'Sante</span></div>
+              <div class="tft-tier"><span class="tft-cost">4g</span> <span class="tft-units">Alune, Jinx, Leona, Shyvana, Wukong, Xayah</span></div>
+              <div class="tft-tier"><span class="tft-cost">5g</span> <span class="tft-units">Janna, Lee Sin</span></div>
+            </td>
+            <td><a href="https://tactics.tools/team-builder/dC$JAAV4B$IW$VC$FXzD6YpZ$Wa" aria-label="Open Gufeng Jinx in Tactics Tools">Open board</a></td>
+            <td>
+              <div class="input-group tft-code">
+                <input id="gufeng-jinx-code" class="form-control" type="text" value="023fd43b43c40942941241140644f3eeTFTSet19" aria-label="Team code for Gufeng Jinx" readonly spellcheck="false">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-copy-code="gufeng-jinx-code" aria-label="Copy team code for Gufeng Jinx">Copy</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Hyperpop</th>
+            <td class="tft-champions">
+              <div class="tft-tier"><span class="tft-cost">1g</span> <span class="tft-units">Kobuko, Ziggs</span></div>
+              <div class="tft-tier"><span class="tft-cost">2g</span> <span class="tft-units">Lulu, Seraphine, Tristana</span></div>
+              <div class="tft-tier"><span class="tft-cost">3g</span> <span class="tft-units">Swain</span></div>
+              <div class="tft-tier"><span class="tft-cost">4g</span> <span class="tft-units">Garen</span></div>
+              <div class="tft-tier"><span class="tft-cost">5g</span> <span class="tft-units">Teemo, Zeri</span></div>
+            </td>
+            <td><a href="https://tactics.tools/team-builder/dCNAFVYBtWfC1XgD$hE$lF" aria-label="Open Hyperpop in Tactics Tools">Open board</a></td>
+            <td>
+              <div class="input-group tft-code">
+                <input id="hyperpop-code" class="form-control" type="text" value="0241044441642743442d401431443000TFTSet19" aria-label="Team code for Hyperpop" readonly spellcheck="false">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-copy-code="hyperpop-code" aria-label="Copy team code for Hyperpop">Copy</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">KDA</th>
+            <td class="tft-champions">
+              <div class="tft-tier"><span class="tft-cost">1g</span> <span class="tft-units">Lillia, Neeko</span></div>
+              <div class="tft-tier"><span class="tft-cost">2g</span> <span class="tft-units">Gragas, Seraphine</span></div>
+              <div class="tft-tier"><span class="tft-cost">3g</span> <span class="tft-units">Ekko, Evelynn, Kai'Sa</span></div>
+              <div class="tft-tier"><span class="tft-cost">4g</span> <span class="tft-units">Ahri, Leona</span></div>
+              <div class="tft-tier"><span class="tft-cost">5g</span> <span class="tft-units">Dr. Mundo</span></div>
+            </td>
+            <td><a href="https://tactics.tools/team-builder/dCHAGVqBTWxCnXfD$TY6Zma" aria-label="Open KDA in Tactics Tools">Open board</a></td>
+            <td>
+              <div class="input-group tft-code">
+                <input id="kda-code" class="form-control" type="text" value="0241341c4033fe40a3e93fb4124273fcTFTSet19" aria-label="Team code for KDA" readonly spellcheck="false">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-copy-code="kda-code" aria-label="Copy team code for KDA">Copy</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Lifeguard RR</th>
+            <td class="tft-champions">
+              <div class="tft-tier"><span class="tft-cost">1g</span> <span class="tft-units">Taric, Zoe</span></div>
+              <div class="tft-tier"><span class="tft-cost">2g</span> <span class="tft-units">Ashe, Illaoi, Renekton</span></div>
+              <div class="tft-tier"><span class="tft-cost">3g</span> <span class="tft-units">Galio, Swain, Syndra</span></div>
+              <div class="tft-tier"><span class="tft-cost">4g</span> <span class="tft-units">Graves, Zac</span></div>
+            </td>
+            <td><a href="https://tactics.tools/team-builder/dCOA2OKVQBdWuCUXoYtZ$Oa" aria-label="Open Lifeguard RR in Tactics Tools">Open board</a></td>
+            <td>
+              <div class="input-group tft-code">
+                <input id="lifeguard-rr-code" class="form-control" type="text" value="024304453f242440540042d44944242eTFTSet19" aria-label="Team code for Lifeguard RR" readonly spellcheck="false">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-copy-code="lifeguard-rr-code" aria-label="Copy team code for Lifeguard RR">Copy</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Senna RR</th>
+            <td class="tft-champions">
+              <div class="tft-tier"><span class="tft-cost">1g</span> <span class="tft-units">Kennen</span></div>
+              <div class="tft-tier"><span class="tft-cost">2g</span> <span class="tft-units">Qiyana</span></div>
+              <div class="tft-tier"><span class="tft-cost">3g</span> <span class="tft-units">Amumu, Ekko, Senna</span></div>
+              <div class="tft-tier"><span class="tft-cost">4g</span> <span class="tft-units">Xayah, Yasuo, Yone</span></div>
+              <div class="tft-tier"><span class="tft-cost">5g</span> <span class="tft-units">Akali</span></div>
+            </td>
+            <td><a href="https://tactics.tools/team-builder/dCsAEV$JBmWhX$LY$KZ$Qabb" aria-label="Open Senna RR in Tactics Tools">Open board</a></td>
+            <td>
+              <div class="input-group tft-code">
+                <input id="senna-rr-code" class="form-control" type="text" value="0240f3fc3ef42643e43c43d3ea421000TFTSet19" aria-label="Team code for Senna RR" readonly spellcheck="false">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-copy-code="senna-rr-code" aria-label="Copy team code for Senna RR">Copy</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Spark</th>
+            <td class="tft-champions">
+              <div class="tft-tier"><span class="tft-cost">1g</span> <span class="tft-units">Elise</span></div>
+              <div class="tft-tier"><span class="tft-cost">2g</span> <span class="tft-units">Annie</span></div>
+              <div class="tft-tier"><span class="tft-cost">3g</span> <span class="tft-units">Tibbers</span></div>
+              <div class="tft-tier"><span class="tft-cost">4g</span> <span class="tft-units">Aurora, Jinx, Leona, Shyvana</span></div>
+              <div class="tft-tier"><span class="tft-cost">5g</span> <span class="tft-units">Gwen, Miss Fortune, Vi</span></div>
+            </td>
+            <td><a href="https://tactics.tools/team-builder/dC0A$UOAV4BPW$XCvX6Y$FZ$ja" aria-label="Open Spark in Tactics Tools">Open board</a></td>
+            <td>
+              <div class="input-group tft-code">
+                <input id="spark-code" class="form-control" type="text" value="023fd3f04333f340941242940441a438TFTSet19" aria-label="Team code for Spark" readonly spellcheck="false">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-copy-code="spark-code" aria-label="Copy team code for Spark">Copy</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Vayne Graves</th>
+            <td class="tft-champions">
+              <div class="tft-tier"><span class="tft-cost">1g</span> <span class="tft-units">Gnar, Olaf, Taric</span></div>
+              <div class="tft-tier"><span class="tft-cost">4g</span> <span class="tft-units">Graves, Vayne, Yorick, Zac</span></div>
+              <div class="tft-tier"><span class="tft-cost">5g</span> <span class="tft-units">Pyke, Twisted Fate</span></div>
+            </td>
+            <td><a href="https://tactics.tools/team-builder/dCBA2OIV$HBKW$iC$MX$OY$bZ" aria-label="Open Vayne Graves in Tactics Tools">Open board</a></td>
+            <td>
+              <div class="input-group tft-code">
+                <input id="vayne-graves-code" class="form-control" type="text" value="0240244743044943743f442420435000TFTSet19" aria-label="Team code for Vayne Graves" readonly spellcheck="false">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-copy-code="vayne-graves-code" aria-label="Copy team code for Vayne Graves">Copy</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">Zeri Vlad</th>
+            <td class="tft-champions">
+              <div class="tft-tier"><span class="tft-cost">2g</span> <span class="tft-units">Nasus</span></div>
+              <div class="tft-tier"><span class="tft-cost">3g</span> <span class="tft-units">Bard, Galio, K'Sante, Swain</span></div>
+              <div class="tft-tier"><span class="tft-cost">4g</span> <span class="tft-units">Leona</span></div>
+              <div class="tft-tier"><span class="tft-cost">5g</span> <span class="tft-units">Dr. Mundo, Rell, Vladimir, Zeri</span></div>
+            </td>
+            <td><a href="https://tactics.tools/team-builder/dC$lA$kOoViBpWaXtY6Z$Ta$db" aria-label="Open Zeri Vlad in Tactics Tools">Open board</a></td>
+            <td>
+              <div class="input-group tft-code">
+                <input id="zeri-vlad-code" class="form-control" type="text" value="0243a4433f440041144a42d4123fb422TFTSet19" aria-label="Team code for Zeri Vlad" readonly spellcheck="false">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-copy-code="zeri-vlad-code" aria-label="Copy team code for Zeri Vlad">Copy</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">ZZZ Ahri Chreo</th>
+            <td class="tft-champions">
+              <div class="tft-tier"><span class="tft-cost">3g</span> <span class="tft-units">K'Sante, Malzahar, Viego</span></div>
+              <div class="tft-tier"><span class="tft-cost">4g</span> <span class="tft-units">Ahri, Alune, Garen, Leona, Yone</span></div>
+              <div class="tft-tier"><span class="tft-cost">5g</span> <span class="tft-units">Dr. Mundo, Nidalee</span></div>
+            </td>
+            <td><a href="https://tactics.tools/team-builder/dCrApVxBwWzC1X$ZD6Y$LZ$Ta" aria-label="Open ZZZ Ahri Chreo in Tactics Tools">Open board</a></td>
+            <td>
+              <div class="input-group tft-code">
+                <input id="zzz-ahri-chreo-code" class="form-control" type="text" value="024114184393e93ee40141243e3fb41dTFTSet19" aria-label="Team code for ZZZ Ahri Chreo" readonly spellcheck="false">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-copy-code="zzz-ahri-chreo-code" aria-label="Copy team code for ZZZ Ahri Chreo">Copy</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">ZZZ Ahri Mel</th>
+            <td class="tft-champions">
+              <div class="tft-tier"><span class="tft-cost">2g</span> <span class="tft-units">Lucian</span></div>
+              <div class="tft-tier"><span class="tft-cost">3g</span> <span class="tft-units">Bard, Galio, K'Sante, Swain, Viego</span></div>
+              <div class="tft-tier"><span class="tft-cost">4g</span> <span class="tft-units">Ahri, Garen, Leona, Mel</span></div>
+            </td>
+            <td><a href="https://tactics.tools/team-builder/dCxA6V$EB1WiCtXXDwYoZpa" aria-label="Open ZZZ Ahri Mel in Tactics Tools">Open board</a></td>
+            <td>
+              <div class="input-group tft-code">
+                <input id="zzz-ahri-mel-code" class="form-control" type="text" value="023e941941240142d4394004113f4415TFTSet19" aria-label="Team code for ZZZ Ahri Mel" readonly spellcheck="false">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-copy-code="zzz-ahri-mel-code" aria-label="Copy team code for ZZZ Ahri Mel">Copy</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">ZZZ Bard RR</th>
+            <td class="tft-champions">
+              <div class="tft-tier"><span class="tft-cost">2g</span> <span class="tft-units">Jax, Lucian</span></div>
+              <div class="tft-tier"><span class="tft-cost">3g</span> <span class="tft-units">Amumu, Bard, Galio, K'Sante, Swain</span></div>
+              <div class="tft-tier"><span class="tft-cost">4g</span> <span class="tft-units">Mel</span></div>
+            </td>
+            <td><a href="https://tactics.tools/team-builder/dCiAVV$EBhWXCoXpYtZ" aria-label="Open ZZZ Bard RR in Tactics Tools">Open board</a></td>
+            <td>
+              <div class="input-group tft-code">
+                <input id="zzz-bard-rr-code" class="form-control" type="text" value="024073ef3f440041142d419415000000TFTSet19" aria-label="Team code for ZZZ Bard RR" readonly spellcheck="false">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-copy-code="zzz-bard-rr-code" aria-label="Copy team code for ZZZ Bard RR">Copy</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">ZZZ Beachpop</th>
+            <td class="tft-champions">
+              <div class="tft-tier"><span class="tft-cost">1g</span> <span class="tft-units">Taric, Zoe</span></div>
+              <div class="tft-tier"><span class="tft-cost">2g</span> <span class="tft-units">Illaoi, Renekton</span></div>
+              <div class="tft-tier"><span class="tft-cost">3g</span> <span class="tft-units">Syndra</span></div>
+              <div class="tft-tier"><span class="tft-cost">4g</span> <span class="tft-units">Aurora, Graves, Yuumi, Zac</span></div>
+              <div class="tft-tier"><span class="tft-cost">5g</span> <span class="tft-units">Pyke</span></div>
+            </td>
+            <td><a href="https://tactics.tools/team-builder/dCOA2OUVuBdW$NC$bX0D$OYKZ" aria-label="Open ZZZ Beachpop in Tactics Tools">Open board</a></td>
+            <td>
+              <div class="input-group tft-code">
+                <input id="zzz-beachpop-code" class="form-control" type="text" value="0244540542442e4494204414423f3430TFTSet19" aria-label="Team code for ZZZ Beachpop" readonly spellcheck="false">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-copy-code="zzz-beachpop-code" aria-label="Copy team code for ZZZ Beachpop">Copy</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">ZZZ Draven RR</th>
+            <td class="tft-champions">
+              <div class="tft-tier"><span class="tft-cost">1g</span> <span class="tft-units">Gnar, Olaf</span></div>
+              <div class="tft-tier"><span class="tft-cost">2g</span> <span class="tft-units">Gragas</span></div>
+              <div class="tft-tier"><span class="tft-cost">3g</span> <span class="tft-units">Braum, Draven, Kai'Sa</span></div>
+              <div class="tft-tier"><span class="tft-cost">4g</span> <span class="tft-units">Yorick</span></div>
+            </td>
+            <td><a href="https://tactics.tools/team-builder/dCBAIVlBTWqCjX$MY" aria-label="Open ZZZ Draven RR in Tactics Tools">Open board</a></td>
+            <td>
+              <div class="input-group tft-code">
+                <input id="zzz-draven-rr-code" class="form-control" type="text" value="024024474033f63fa40a43f000000000TFTSet19" aria-label="Team code for ZZZ Draven RR" readonly spellcheck="false">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-copy-code="zzz-draven-rr-code" aria-label="Copy team code for ZZZ Draven RR">Copy</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">ZZZ Jax RR</th>
+            <td class="tft-champions">
+              <div class="tft-tier"><span class="tft-cost">1g</span> <span class="tft-units">Kennen, Lillia</span></div>
+              <div class="tft-tier"><span class="tft-cost">2g</span> <span class="tft-units">Jax, Nasus, Seraphine</span></div>
+              <div class="tft-tier"><span class="tft-cost">3g</span> <span class="tft-units">K'Sante</span></div>
+              <div class="tft-tier"><span class="tft-cost">4g</span> <span class="tft-units">Leona</span></div>
+              <div class="tft-tier"><span class="tft-cost">5g</span> <span class="tft-units">Vi, Zeri</span></div>
+            </td>
+            <td><a href="https://tactics.tools/team-builder/dCfAGV$lBVWaXpY6Z$jaEb" aria-label="Open ZZZ Jax RR in Tactics Tools">Open board</a></td>
+            <td>
+              <div class="input-group tft-code">
+                <input id="zzz-jax-rr-code" class="form-control" type="text" value="0241340744a42741141243840f443000TFTSet19" aria-label="Team code for ZZZ Jax RR" readonly spellcheck="false">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-copy-code="zzz-jax-rr-code" aria-label="Copy team code for ZZZ Jax RR">Copy</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">ZZZ Lulu Ashe RR</th>
+            <td class="tft-champions">
+              <div class="tft-tier"><span class="tft-cost">1g</span> <span class="tft-units">Taric, Ziggs</span></div>
+              <div class="tft-tier"><span class="tft-cost">2g</span> <span class="tft-units">Annie, Ashe, Lulu</span></div>
+              <div class="tft-tier"><span class="tft-cost">3g</span> <span class="tft-units">Syndra</span></div>
+              <div class="tft-tier"><span class="tft-cost">4g</span> <span class="tft-units">Garen, Yorick, Zac</span></div>
+              <div class="tft-tier"><span class="tft-cost">5g</span> <span class="tft-units">Taliyah</span></div>
+            </td>
+            <td><a href="https://tactics.tools/team-builder/dCNAKVQBPWYC$OXuD$MY$gE1Z" aria-label="Open ZZZ Lulu Ashe RR in Tactics Tools">Open board</a></td>
+            <td>
+              <div class="input-group tft-code">
+                <input id="zzz-lulu-ashe-rr-code" class="form-control" type="text" value="024304443f03f241642e44242f43f401TFTSet19" aria-label="Team code for ZZZ Lulu Ashe RR" readonly spellcheck="false">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-copy-code="zzz-lulu-ashe-rr-code" aria-label="Copy team code for ZZZ Lulu Ashe RR">Copy</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">ZZZ Malz RR</th>
+            <td class="tft-champions">
+              <div class="tft-tier"><span class="tft-cost">1g</span> <span class="tft-units">Neeko</span></div>
+              <div class="tft-tier"><span class="tft-cost">2g</span> <span class="tft-units">Illaoi, Lux</span></div>
+              <div class="tft-tier"><span class="tft-cost">3g</span> <span class="tft-units">Amumu, Braum, Ekko, Malzahar</span></div>
+              <div class="tft-tier"><span class="tft-cost">4g</span> <span class="tft-units">Alune, Yuumi</span></div>
+              <div class="tft-tier"><span class="tft-cost">5g</span> <span class="tft-units">Dr. Mundo</span></div>
+            </td>
+            <td><a href="https://tactics.tools/team-builder/dCHAUVZBjWrCmXzD$TY$NEhZ" aria-label="Open ZZZ Malz RR in Tactics Tools">Open board</a></td>
+            <td>
+              <div class="input-group tft-code">
+                <input id="zzz-malz-rr-code" class="form-control" type="text" value="0241c4054173f63fc4183ee4413fb3efTFTSet19" aria-label="Team code for ZZZ Malz RR" readonly spellcheck="false">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-copy-code="zzz-malz-rr-code" aria-label="Copy team code for ZZZ Malz RR">Copy</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">ZZZ Reneg Jugg</th>
+            <td class="tft-champions">
+              <div class="tft-tier"><span class="tft-cost">1g</span> <span class="tft-units">Taric</span></div>
+              <div class="tft-tier"><span class="tft-cost">2g</span> <span class="tft-units">Gragas</span></div>
+              <div class="tft-tier"><span class="tft-cost">3g</span> <span class="tft-units">Evelynn</span></div>
+              <div class="tft-tier"><span class="tft-cost">4g</span> <span class="tft-units">Aurora, Graves, Yorick, Zac</span></div>
+              <div class="tft-tier"><span class="tft-cost">5g</span> <span class="tft-units">Pyke, Vi</span></div>
+            </td>
+            <td><a href="https://tactics.tools/team-builder/dC0A2OKV$MW$OX$bY$jZnaTb" aria-label="Open ZZZ Reneg Jugg in Tactics Tools">Open board</a></td>
+            <td>
+              <div class="input-group tft-code">
+                <input id="zzz-reneg-jugg-code" class="form-control" type="text" value="024304493f343f4424204383fe403000TFTSet19" aria-label="Team code for ZZZ Reneg Jugg" readonly spellcheck="false">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-copy-code="zzz-reneg-jugg-code" aria-label="Copy team code for ZZZ Reneg Jugg">Copy</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <th scope="row">ZZZ Slayer RR</th>
+            <td class="tft-champions">
+              <div class="tft-tier"><span class="tft-cost">1g</span> <span class="tft-units">Katarina, Kayn</span></div>
+              <div class="tft-tier"><span class="tft-cost">2g</span> <span class="tft-units">Camille</span></div>
+              <div class="tft-tier"><span class="tft-cost">3g</span> <span class="tft-units">Amumu, Briar, Viego</span></div>
+              <div class="tft-tier"><span class="tft-cost">4g</span> <span class="tft-units">Garen, Yasuo, Yone</span></div>
+              <div class="tft-tier"><span class="tft-cost">5g</span> <span class="tft-units">Nidalee</span></div>
+            </td>
+            <td><a href="https://tactics.tools/team-builder/dC$ZA$LOCV1PDWRXhYkZwa$Kb" aria-label="Open ZZZ Slayer RR in Tactics Tools">Open board</a></td>
+            <td>
+              <div class="input-group tft-code">
+                <input id="zzz-slayer-rr-code" class="form-control" type="text" value="0240c40e3f83ef3f743943d43e40141dTFTSet19" aria-label="Team code for ZZZ Slayer RR" readonly spellcheck="false">
+                <span class="input-group-btn">
+                  <button class="btn btn-default" type="button" data-copy-code="zzz-slayer-rr-code" aria-label="Copy team code for ZZZ Slayer RR">Copy</button>
+                </span>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
 </main>
 
 <script>
@@ -409,7 +621,9 @@ permalink: /tft
       return [
         row.cells[0].textContent.trim(),
         row.querySelector('input').value,
-        row.cells[2].textContent.trim(),
+        Array.from(row.querySelectorAll('.tft-units'), function (group) {
+          return group.textContent.trim();
+        }).join(', '),
         row.querySelector('a').href
       ];
     });
@@ -437,10 +651,14 @@ permalink: /tft
     if (!button) return;
 
     if (button.id === 'copy-tft-table') {
-      copyText(tableText(), 'Full table copied.', tableFallback);
+      copyText(tableText(), 'Both tables copied.', tableFallback);
     } else {
       const input = document.getElementById(button.dataset.copyCode);
       copyText(input.value, input.getAttribute('aria-label') + ' copied.', input);
     }
   });
 </script>
+</div>
+{% include footer.html %}
+</body>
+</html>
